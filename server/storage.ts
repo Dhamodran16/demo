@@ -104,7 +104,21 @@ export class MemStorage implements IStorage {
 
   async createProfile(userId: string, insertProfile: InsertProfile): Promise<Profile> {
     const id = randomUUID();
-    const profile: Profile = { ...insertProfile, id, userId };
+    const profile: Profile = { 
+      ...insertProfile, 
+      id, 
+      userId,
+      department: insertProfile.department || null,
+      graduationYear: insertProfile.graduationYear || null,
+      degree: insertProfile.degree || null,
+      currentCompany: insertProfile.currentCompany || null,
+      position: insertProfile.position || null,
+      bio: insertProfile.bio || null,
+      skills: insertProfile.skills || null,
+      linkedin: insertProfile.linkedin || null,
+      avatar: insertProfile.avatar || null,
+      isPlaced: insertProfile.isPlaced || null,
+    };
     this.profiles.set(id, profile);
     return profile;
   }
@@ -139,6 +153,7 @@ export class MemStorage implements IStorage {
       authorId,
       likes: 0,
       createdAt: new Date(),
+      tags: insertPost.tags || null,
     };
     this.posts.set(id, post);
     return post;

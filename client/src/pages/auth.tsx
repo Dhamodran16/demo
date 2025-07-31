@@ -60,9 +60,8 @@ const Auth: React.FC = () => {
         description: "Account created successfully!",
       });
       
-      // Redirect based on user type
-      const dashboardPath = data.user.userType === 'faculty' ? '/dashboard/admin' : `/dashboard/${data.user.userType}`;
-      setLocation(dashboardPath);
+      // Redirect to new dashboard home
+      setLocation('/dashboard/home');
     },
     onError: (error: any) => {
       toast({
@@ -82,9 +81,8 @@ const Auth: React.FC = () => {
         description: "Signed in successfully!",
       });
       
-      // Redirect based on user type
-      const dashboardPath = data.user.userType === 'faculty' ? '/dashboard/admin' : `/dashboard/${data.user.userType}`;
-      setLocation(dashboardPath);
+      // Redirect to new dashboard home
+      setLocation('/dashboard/home');
     },
     onError: (error: any) => {
       toast({
